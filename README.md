@@ -19,9 +19,103 @@ Proposals, invoices, AI follow-ups, and recovery analytics for Indian B2B servic
 
 ## System architecture
 
-![Revora System Architecture](./diagram.png)
+![Revora System Architecture](./screenshots/diagram.png)
 
 Six layers, one loop: browser → API → Postgres, with an AI service layer alongside, all wrapped in a shared observability + security surface. Deep-dive in [`archi.md`](./archi.md).
+
+---
+
+## Product tour
+
+### 1. Sign in — signed audit chain visible on landing
+
+![Sign in](./screenshots/forntpage1.png)
+
+The login page shows a live ledger of recent proposals and the fingerprint of the ed25519 audit-signing key. Trust starts before the first click.
+
+### 2. Create account
+
+![Create account](./screenshots/2.png)
+
+Email + password, or one-click Google.
+
+### 3. Import your data — CSV, Excel, or demo
+
+![Onboarding: import](./screenshots/3.png)
+
+Point Revora at the CRM you already own. Revora normalises rows into clients, proposals, and invoices in seconds. No spreadsheet-shaped middleware.
+
+### 4. Instant read-back — Revora tells you what it sees
+
+![Post-upload analysis](./screenshots/4.pmg.png)
+
+Before you confirm anything, Revora surfaces row counts, silent-deal counts, and total pipeline detected — so you know the upload landed right.
+
+### 5. Column mapping with confidence scores
+
+![Column mapping](./screenshots/5.png)
+
+Fuzzy-matched, LLM-verified column mapping. Every field shows a confidence score; override anything with a dropdown before you commit.
+
+### 6. Dashboard — one glance, three actions
+
+![Dashboard](./screenshots/dasboad.png)
+
+Morning brief (live-AI), total pipeline, overdue invoices, revenue at risk, estimated recoverable, and this-week's protected revenue — all on one screen.
+
+### 7. Clients — the roster
+
+![Clients](./screenshots/clinet5.png)
+
+Every company you work with. Contact, phone, email in one card. Edit / delete inline.
+
+### 8. Proposals — the pipeline
+
+![Proposals list](./screenshots/proposal-list.png)
+
+Auto-status (Active ≤ 7d · Cold 8–21d · Dead 22d+ since last contact). Value, days-silent, stage, and status at a glance. Bulk-add, filter by state, one-click to detail.
+
+### 9. Create a proposal
+
+![New proposal](./screenshots/proposal.png)
+
+Client picker, title, value in ₹, stage, sent/last-contact dates, notes. Ships to the pipeline instantly.
+
+### 10. Proposal detail + AI Follow-Up
+
+![Proposal detail](./screenshots/followup-gen.png)
+
+Every proposal shows value, stage, days silent, and close likelihood. One click generates a follow-up.
+
+### 11. AI-generated WhatsApp + Email drafts
+
+![AI Follow-Up](./screenshots/followup.png)
+
+Claude Haiku 4.5 writes a short WhatsApp message *and* a slightly formal email side-by-side. Copy, paste, send — Revora never auto-sends. Every draft is stamped with model name, prompt version, latency, and self-reported confidence.
+
+### 12. Invoices — receivables tracker
+
+![Invoices](./screenshots/invoice6.pmg.png)
+
+Overdue-first ordering. Amount, due date, days overdue, status. Bulk-add and inline edit.
+
+### 13. Revenue Health — score + today's actions
+
+![Revenue Health](./screenshots/revenu-health.png)
+
+A single 0-100 score plus a ranked "Do these today" list — 3-5 actions, each with an estimated recovery amount, minutes-to-close, and a why-this-row explainer. Downloads as PDF.
+
+### 14. Impact dashboard — where the pipeline actually sits
+
+![Impact dashboard](./screenshots/impact-dashboard.png)
+
+Follow-ups generated, hours saved, revenue protected, response rate. Doughnut split by state (Active / Cold / Dead). Top proposals at risk, ranked by days silent.
+
+### 15. Account — DPDP export + delete
+
+![Settings — DPDP](./screenshots/setting7.png)
+
+One-click JSON export of every record we hold on you, and a one-click cascade-delete that writes a final signed entry into the audit chain before removing your account. Compliant with India's DPDP Act, 2023.
 
 ---
 
