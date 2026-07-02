@@ -12,6 +12,27 @@ Proposals, invoices, AI follow-ups, and recovery analytics for Indian B2B servic
 [![node](https://img.shields.io/badge/node-20-339933?logo=node.js)](frontend/package.json)
 [![postgres](https://img.shields.io/badge/postgres-pgvector%2Fpg16-336791?logo=postgresql)](backend/db/sql/0001_initial.sql)
 [![LLM](https://img.shields.io/badge/LLM-Claude%20Haiku%204.5-D97757)](backend/services/ai/client.py)
+[![demo](https://img.shields.io/badge/▶%20Watch%20the%20demo-0f172a?style=for-the-badge)](https://drive.google.com/file/d/1fYYko3czhO7s8P7IijeGuUOexBnRzTzw/view?usp=sharing)
+
+</div>
+
+---
+
+## Watch it work — 90-second demo
+
+> **"Every service business is quietly losing revenue it has already earned.  
+> Revora finds it, ranks it, and drafts the follow-up — before you've had your first coffee."**
+
+<div align="center">
+
+<a href="https://drive.google.com/file/d/1fYYko3czhO7s8P7IijeGuUOexBnRzTzw/view?usp=sharing">
+  <img src="./screenshots/dasboad.png" alt="Watch the Revora demo — 90 seconds" width="820" />
+</a>
+
+**[▶ Click to play the full walkthrough](https://drive.google.com/file/d/1fYYko3czhO7s8P7IijeGuUOexBnRzTzw/view?usp=sharing)**
+
+*Upload → auto-mapping → dashboard → AI follow-up → signed audit chain.  
+No slides. No mocks. Live product, live data, real Claude calls.*
 
 </div>
 

@@ -91,3 +91,7 @@ credentials.json
 .coverage
 coverage.xml
 junit.xml
+
+# Local screen recordings (never commit — use Drive/YouTube for demos)
+*.mov
+Screen Recording*
