@@ -241,14 +241,28 @@ async def verify(summary: dict | None = None) -> bool:
             for table in TABLES:
                 mc = await mdb[table].count_documents({})
                 pc = int(await conn.fetchval(f"SELECT count(*) FROM {table}"))
-                skipped = (summary or {}).get(table, {}).get("skipped_fk", 0)
-                if mc == pc:
-                    status = "OK"
-                elif mc - skipped == pc:
-                    status = f"OK (skipped {skipped} orphan)"
+                s = (summary or {}).get(table, {})
+                skipped = s.get("skipped_fk", 0)
+                if summary is not None:
+                    # ponytail: post-migrate check compares inserted+skipped vs mongo,
+                    # not pg_full_count vs mongo — CI shares one Postgres across
+                    # parallel workers, so pg_full_count picks up rows other tests wrote.
+                    ins = s.get("inserted", 0)
+                    if ins + skipped == mc:
+                        tail = f", skipped={skipped}" if skipped else ""
+                        status = f"OK (inserted={ins}{tail})"
+                    else:
+                        status = f"MISMATCH inserted+skipped={ins + skipped} vs mongo={mc}"
+                        ok = False
                 else:
-                    status = "MISMATCH"
-                    ok = False
+                    # --verify-only: no summary, do the full-count check.
+                    if mc == pc:
+                        status = "OK"
+                    elif mc - skipped == pc:
+                        status = f"OK (skipped {skipped} orphan)"
+                    else:
+                        status = "MISMATCH"
+                        ok = False
                 print(f"{table:14s}  mongo={mc:6d}  pg={pc:6d}  {status}")
 
         # Re-walk the chain on Postgres. The signing key needs to be loaded;
